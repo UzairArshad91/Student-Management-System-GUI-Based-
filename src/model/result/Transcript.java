@@ -34,8 +34,18 @@ public class Transcript implements Serializable {
 
     public double getPercentage() {
         if (results.isEmpty()) return 0.0;
-        return getTotalMarks() / results.size();
+
+        double weightedSum = 0.0;
+        int totalCredits = 0;
+
+        for (ResultEntry re : results) {
+            weightedSum += re.getMarksObtained() * re.getCourse().getCreditHours();
+            totalCredits += re.getCourse().getCreditHours();
+        }
+
+        return totalCredits == 0 ? 0.0 : weightedSum / totalCredits;
     }
+
 
     public String getOverallGrade() {
         double p = getPercentage();

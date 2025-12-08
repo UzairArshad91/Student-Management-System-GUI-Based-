@@ -14,9 +14,20 @@ public class ArtsStudent extends Student {
         transcript.addResultEntry(course, marks);
     }
 
-    @Override public void calculateTotal() { transcript.getTotalMarks(); }
-    @Override public void calculatePercentage() { transcript.getPercentage(); }
-    @Override public void calculateGrade() { transcript.getOverallGrade(); }
+    @Override
+    public double calculateTotal() {
+        return transcript.getTotalMarks();
+    }
+
+    @Override
+    public double calculatePercentage() {
+        return transcript.getPercentage();
+    }
+
+    @Override
+    public String calculateGrade() {
+        return transcript.getOverallGrade();
+    }
 
     @Override
     public String displayResults() {
@@ -26,9 +37,9 @@ public class ArtsStudent extends Student {
         sb.append("════════════════════════════════════════\n");
         sb.append(this).append("\n");
         sb.append(String.format("GPA          : %.2f\n", transcript.getGPA()));
-        sb.append(String.format("Total Marks  : %.1f\n", transcript.getTotalMarks()));
-        sb.append(String.format("Percentage   : %.1f%%\n", transcript.getPercentage()));
-        sb.append("Overall Grade: ").append(transcript.getOverallGrade()).append("\n\n");
+        sb.append(String.format("Total Marks  : %.1f\n", calculateTotal()));
+        sb.append(String.format("Percentage   : %.1f%%\n", calculatePercentage()));
+        sb.append("Overall Grade: ").append(calculateGrade()).append("\n\n");
         sb.append("─".repeat(40)).append("\n");
         sb.append("COURSE DETAILS:\n");
         sb.append("─".repeat(40)).append("\n");

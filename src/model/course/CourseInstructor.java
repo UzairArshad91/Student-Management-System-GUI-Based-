@@ -1,11 +1,10 @@
 // src/course/CourseInstructor.java
 package src.model.course;
-
 import java.io.Serializable;
 
 public class CourseInstructor implements Serializable {
-    private String name;
-    private String qualification;
+    private final String name;
+    private final String qualification;
 
     public CourseInstructor(String name, String qualification) {
         this.name = name;
@@ -13,6 +12,7 @@ public class CourseInstructor implements Serializable {
     }
 
     public String getName() { return name; }
+    public String getQualification() { return qualification; }
 
     @Override
     public String toString() {

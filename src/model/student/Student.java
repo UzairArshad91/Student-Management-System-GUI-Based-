@@ -24,6 +24,11 @@ public abstract class Student implements ResultCalculator, Serializable {
     public Transcript getTranscript() { return transcript; }
     public static int getTotalStudents() { return totalStudents; }
 
+    public static void resetTotalStudents(int value) {
+        totalStudents = value;
+    }
+
+
     public abstract void enrollInCourse(Course course, double marks);  // renamed for clarity
     public abstract String displayResults();
 

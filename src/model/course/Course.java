@@ -3,10 +3,11 @@ package src.model.course;
 
 import java.io.Serializable;
 
-public class Course implements Serializable {
-    private String courseCode;
-    private String title;
-    private int creditHours;
+public class
+Course implements Serializable {
+    private final String courseCode;
+    private final String title;
+    private final int creditHours;
     private CourseInstructor courseInstructor;
     private static int totalCourses = 0;
 
@@ -24,6 +25,10 @@ public class Course implements Serializable {
     public int getCreditHours() { return creditHours; }
     public CourseInstructor getCourseInstructor() { return courseInstructor; }
     public static int getTotalCourses() { return totalCourses; }
+
+    public static void resetTotalCourses(int value) {
+        totalCourses = value;
+    }
 
     @Override
     public String toString() {

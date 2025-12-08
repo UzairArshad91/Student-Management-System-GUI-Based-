@@ -6,7 +6,7 @@ import java.io.Serializable;
 
 public class ResultEntry implements Serializable {
     private Course course;
-    double marksObtained;
+    private double marksObtained;
 
     public ResultEntry(Course course, double marksObtained) {
         this.course = course;
