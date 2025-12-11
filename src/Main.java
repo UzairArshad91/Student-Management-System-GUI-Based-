@@ -1,6 +1,5 @@
 package src;// src/Main.java
 import src.model.course.Course;
-import src.model.course.CourseInstructor;
 import src.model.student.*;
 import src.model.RecordList;
 import src.model.DataStore;
@@ -47,13 +46,10 @@ public class Main {
 
 
         // TEST DISPLAY
-        System.out.println("=== STUDENT RESULT MANAGEMENT SYSTEM ===\n");
-        System.out.println("Total Students: " + Student.getTotalStudents());
-        System.out.println("Total Courses : " + Course.getTotalCourses() + "\n");
-
-        for (Student s : students.getAll()) {
-            System.out.println(s.displayResults());
-        }
+        // Start GUI
+        javax.swing.SwingUtilities.invokeLater(() -> {
+            new src.view.MainGUI(students, courses).setVisible(true);
+        });
     }
 
 //    public static void loadSampleData() {
