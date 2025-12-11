@@ -14,8 +14,21 @@ public class RecordList<T> {
         this.items = new ArrayList<>();
     }
 
-    public void add(T item) {
+    public boolean add(T item) {
+        if (item instanceof src.model.student.Student s) {
+            if (findById(s.getStudentID()) != null) {
+                return false; // duplicate, do not add
+            }
+        }
+
+        if (item instanceof src.model.course.Course c) {
+            if (findById(c.getCourseCode()) != null) {
+                return false; // duplicate, do not add
+            }
+        }
+
         items.add(item);
+        return true; // successfully added
     }
 
     public boolean remove(String id) {

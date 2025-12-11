@@ -60,4 +60,8 @@ public class Transcript implements Serializable {
         if (p >= 50) return "D";
         return "F";
     }
+    public boolean removeResultEntry(String courseCode) {
+        return results.removeIf(r -> r.getCourse().getCourseCode().equalsIgnoreCase(courseCode));
+    }
+
 }

@@ -5,7 +5,7 @@ import src.model.RecordList;
 import src.model.DataStore;
 import java.io.*;
 
-//updated 8/12/25 4:00
+//updated 11/12/25 10:00
 
 public class Main {
     public static RecordList<Student> students = new RecordList<>();
