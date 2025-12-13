@@ -2,13 +2,19 @@
 package src.model.result;
 
 import src.model.course.Course;
+import src.model.student.Student;
+
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
 public class Transcript implements Serializable {
     private List<ResultEntry> results = new ArrayList<>();
+    private Student student;
 
+    public Transcript(Student student){
+        this.student=student;
+    }
     public void addResultEntry(Course course, double marks) {
         results.add(new ResultEntry(course, marks));
     }
@@ -18,18 +24,15 @@ public class Transcript implements Serializable {
     }
 
     public double getGPA() {
-        if (results.isEmpty()) return 0.0;
-        double totalPoints = 0.0;
-        int totalCredits = 0;
-        for (ResultEntry re : results) {
-            totalPoints += re.getGradePoint() * re.getCourse().getCreditHours();
-            totalCredits += re.getCourse().getCreditHours();
-        }
-        return totalCredits == 0 ? 0.0 : totalPoints / totalCredits;
+        return student.calculateGPA();
     }
 
     public double getTotalMarks() {
-        return results.stream().mapToDouble(ResultEntry::getMarksObtained).sum();
+            double total = 0.0;
+            for (ResultEntry r : results) {
+                total += r.getMarksObtained();
+            }
+            return total;
     }
 
     public double getPercentage() {

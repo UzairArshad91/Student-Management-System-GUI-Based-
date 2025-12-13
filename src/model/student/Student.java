@@ -8,7 +8,7 @@ import java.io.Serializable;
 
 public abstract class Student implements ResultCalculator, Serializable {
     protected String studentID, name, program;
-    protected Transcript transcript = new Transcript();
+    protected Transcript transcript = new Transcript(this);
     private static int totalStudents = 0;
     public static final int maxCreditHour = 13;
 
@@ -30,6 +30,21 @@ public abstract class Student implements ResultCalculator, Serializable {
 
     public static void resetTotalStudents(int value) {
         totalStudents = value;
+    }
+
+
+    public double calculateGPA() {
+        if (transcript.getResults().isEmpty()) return 0.0;
+
+        double totalPoints = 0.0;
+        int totalCredits = 0;
+
+        for (var entry : transcript.getResults()) {
+            totalPoints += entry.getGradePoint() * entry.getCourse().getCreditHours();
+            totalCredits += entry.getCourse().getCreditHours();
+        }
+
+        return totalCredits == 0 ? 0.0 : totalPoints / totalCredits;
     }
 
 
