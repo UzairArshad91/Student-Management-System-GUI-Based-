@@ -37,6 +37,7 @@ public class StatisticsGUI extends JFrame {
         int artsCount = 0;
         int engCount = 0;
 
+
         for (Student s : students.getAll()) {
             System.out.println("to chek what get prog is returning : "+s.getProgram()); //remove later
             switch (s.getProgram()) {
