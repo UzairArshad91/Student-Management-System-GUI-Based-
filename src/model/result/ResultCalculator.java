@@ -6,5 +6,5 @@ public interface ResultCalculator {
 
     double calculateTotal();      // sum of marksObtained
     double calculatePercentage(); // average percentage
-    String calculateGrade();      // overall letter grade based on percentage
+    String calculateGrade();
 }

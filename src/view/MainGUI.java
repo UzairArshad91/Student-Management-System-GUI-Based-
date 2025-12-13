@@ -153,38 +153,41 @@ public class MainGUI extends JFrame {
         JTextArea text = new JTextArea();
         text.setEditable(false);
 
-
-        text.setFont(new Font("Ariel", Font.PLAIN, 14));
+        text.setFont(new Font("Courier New", Font.BOLD, 16));
 
         for (Student s : students.getAll()) {
-            text.append(s.displayResults() + "\n\n");
+            text.append(s.displayResults());
+            text.append("\n\n");
         }
+
         showScrollWindow("All Students", text);
     }
+
 
     private void showCourses() {
         JTextArea text = new JTextArea();
         text.setEditable(false);
 
-        text.setFont(new Font("Ariel", Font.PLAIN, 16));
+        text.setFont(new Font("Courier New", Font.BOLD, 14));
 
         for (Course c : courses.getAll()) {
             text.append(c.toString() + "\n");
         }
+
         showScrollWindow("All Courses", text);
     }
 
+
     private void showScrollWindow(String title, JTextArea text) {
-        JScrollPane scrollPane = new JScrollPane(text);
-        scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
-
         JFrame frame = new JFrame(title);
-        frame.setSize(600, 500);
-        frame.setLocationRelativeTo(null);
+        frame.setSize(756, 550);
+
+        JScrollPane scrollPane = new JScrollPane(text);
+
+        text.setCaretPosition(0);
+
         frame.add(scrollPane);
-
-        SwingUtilities.invokeLater(() -> scrollPane.getVerticalScrollBar().setValue(0));
-
+        frame.setLocationRelativeTo(null);
         frame.setVisible(true);
     }
 

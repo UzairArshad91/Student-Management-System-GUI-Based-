@@ -10,7 +10,7 @@ public abstract class Student implements ResultCalculator, Serializable {
     protected String studentID, name, program;
     protected Transcript transcript = new Transcript();
     private static int totalStudents = 0;
-    public static final int maxCreditHour = 10;
+    public static final int maxCreditHour = 13;
 
     public Student(String studentID, String name, String program) {
         this.studentID = studentID;

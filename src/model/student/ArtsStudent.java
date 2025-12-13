@@ -32,25 +32,46 @@ public class ArtsStudent extends Student {
     @Override
     public String displayResults() {
         StringBuilder sb = new StringBuilder();
-        sb.append("════════════════════════════════════════\n");
-        sb.append("     ARTS STUDENT RESULT SHEET\n");
-        sb.append("════════════════════════════════════════\n");
-        sb.append(this).append("\n");
-        sb.append(String.format("GPA          : %.2f\n", transcript.getGPA()));
-        sb.append(String.format("Total Marks  : %.1f\n", calculateTotal()));
-        sb.append(String.format("Percentage   : %.1f%%\n", calculatePercentage()));
-        sb.append("Overall Grade: ").append(calculateGrade()).append("\n\n");
-        sb.append("─".repeat(40)).append("\n");
-        sb.append("COURSE DETAILS:\n");
-        sb.append("─".repeat(40)).append("\n");
+
+        sb.append("\n===========================================================================\n\n");
+        sb.append(String.format("%30s%n", program.toUpperCase() + " RESULT SHEET\n"));
+        sb.append("===========================================================================\n\n");
+
+        sb.append(String.format("%-20s : %s%n", "Student ID", studentID));
+        sb.append(String.format("%-20s : %s%n", "Name", name));
+        sb.append(String.format("%-20s : %s%n%n", "Program", program));
+
+        sb.append(String.format("%-20s : %.1f%n", "Total Marks", calculateTotal()));
+        sb.append(String.format("%-20s : %.1f%%%n", "Percentage", calculatePercentage()));
+        sb.append(String.format("%-20s : %.2f%n", "GPA", transcript.getGPA()));
+        sb.append(String.format("%-20s : %s%n", "Overall Grade", calculateGrade()));
+
+        sb.append("---------------------------------------------------------------------------\n\n");
+
+        sb.append(String.format(
+                "%-10s %-25s %-10s %-10s %-8s %-6s%n",
+                "Code", "Title", "Credits", "Marks", "Grade", "GPA"
+        ));
+        sb.append("---------------------------------------------------------------------------\n\n");
 
         for (var entry : transcript.getResults()) {
             Course c = entry.getCourse();
-            sb.append(String.format("%s\n", c));
-            sb.append(String.format("   Marks: %.1f → %s (%.1f GP)\n\n",
-                    entry.getMarksObtained(), entry.getLetterGrade(), entry.getGradePoint()));
+
+            sb.append(String.format(
+                    "%-10s %-25.25s %-10d %-10.1f %-8s %-6.2f%n",
+                    c.getCourseCode(),
+                    c.getTitle(),
+                    c.getCreditHours(),
+                    entry.getMarksObtained(),
+                    entry.getLetterGrade(),
+                    entry.getGradePoint()
+            ));
         }
-        sb.append("════════════════════════════════════════\n");
+
+        sb.append("\n===========================================================================\n\n");
+
         return sb.toString();
     }
+
+
 }
