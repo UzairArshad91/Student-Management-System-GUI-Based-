@@ -77,6 +77,8 @@ public class ViewCourseReportGUI extends JFrame {
             JTextArea text = new JTextArea(String.join("\n", reportLines));
             text.setEditable(false);
 
+            text.setFont(new Font("Ariel", Font.PLAIN, 14));
+
             JFrame reportFrame = new JFrame("Course Report: " + course.getTitle());
             reportFrame.setSize(600, 500);
             reportFrame.add(new JScrollPane(text));

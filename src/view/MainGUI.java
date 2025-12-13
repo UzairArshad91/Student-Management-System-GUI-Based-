@@ -24,6 +24,21 @@ public class MainGUI extends JFrame {
         JButton showStudentsBtn = new JButton("Show All Students");
         JButton showCoursesBtn  = new JButton("Show All Courses");
 
+
+        //new
+        JButton updateStudentBtn = new JButton("Update Student");
+
+        updateStudentBtn.addActionListener(e ->
+                new UpdateStudentGUI(students).setVisible(true)
+        );
+
+        JButton updateCourseBtn = new JButton("Update Course");
+        updateCourseBtn.addActionListener(e ->
+                new UpdateCourseGUI(courses).setVisible(true)
+        );
+
+
+
         showStudentsBtn.addActionListener(e -> showStudents());
         showCoursesBtn.addActionListener(e -> showCourses());
 
@@ -84,7 +99,7 @@ public class MainGUI extends JFrame {
         JButton viewCourseReportBtn = new JButton("View Report by Course");
         viewCourseReportBtn.addActionListener(e -> new ViewCourseReportGUI(students, courses).setVisible(true));
 
-        JButton addTranscriptBtn = new JButton("Add Transcript");
+        JButton addTranscriptBtn = new JButton("Add/Update Transcript");
         addTranscriptBtn.addActionListener(e -> {
             if (students.isEmpty()) {
                 JOptionPane.showMessageDialog(this, "No students available. Add a student first!", "Error", JOptionPane.ERROR_MESSAGE);
@@ -98,19 +113,23 @@ public class MainGUI extends JFrame {
         });
 
 
-        JPanel studentPanel = new JPanel(new GridLayout(4, 1, 5, 5));
+        JPanel studentPanel = new JPanel(new GridLayout(5, 1, 5, 5));
         studentPanel.setBorder(BorderFactory.createTitledBorder("Student Management"));
         studentPanel.add(addStudentBtn);
         studentPanel.add(deleteStudentBtn);
         studentPanel.add(showStudentsBtn);
         studentPanel.add(viewReportBtn);
+        studentPanel.add(updateStudentBtn); //new
 
-        JPanel coursePanel = new JPanel(new GridLayout(4, 1, 5, 5));
+
+        JPanel coursePanel = new JPanel(new GridLayout(5, 1, 5, 5));
         coursePanel.setBorder(BorderFactory.createTitledBorder("Course Management"));
         coursePanel.add(addCourseBtn);
         coursePanel.add(deleteCourseBtn);
         coursePanel.add(showCoursesBtn);
         coursePanel.add(viewCourseReportBtn);
+        coursePanel.add(updateCourseBtn);
+
 
 
 
@@ -134,6 +153,9 @@ public class MainGUI extends JFrame {
         JTextArea text = new JTextArea();
         text.setEditable(false);
 
+
+        text.setFont(new Font("Ariel", Font.PLAIN, 14));
+
         for (Student s : students.getAll()) {
             text.append(s.displayResults() + "\n\n");
         }
@@ -144,6 +166,8 @@ public class MainGUI extends JFrame {
         JTextArea text = new JTextArea();
         text.setEditable(false);
 
+        text.setFont(new Font("Ariel", Font.PLAIN, 16));
+
         for (Course c : courses.getAll()) {
             text.append(c.toString() + "\n");
         }
@@ -151,10 +175,17 @@ public class MainGUI extends JFrame {
     }
 
     private void showScrollWindow(String title, JTextArea text) {
+        JScrollPane scrollPane = new JScrollPane(text);
+        scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+
         JFrame frame = new JFrame(title);
         frame.setSize(600, 500);
-        frame.add(new JScrollPane(text));
         frame.setLocationRelativeTo(null);
+        frame.add(scrollPane);
+
+        SwingUtilities.invokeLater(() -> scrollPane.getVerticalScrollBar().setValue(0));
+
         frame.setVisible(true);
     }
+
 }

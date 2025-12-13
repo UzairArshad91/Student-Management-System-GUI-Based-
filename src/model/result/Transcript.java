@@ -64,4 +64,12 @@ public class Transcript implements Serializable {
         return results.removeIf(r -> r.getCourse().getCourseCode().equalsIgnoreCase(courseCode));
     }
 
+    public int getTotalCreditHours() {
+        int total = 0;
+        for (ResultEntry r : results) {
+            total += r.getCourse().getCreditHours();
+        }
+        return total;
+    }
+
 }

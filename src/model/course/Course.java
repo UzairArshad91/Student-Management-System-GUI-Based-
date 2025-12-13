@@ -5,8 +5,8 @@ import java.io.Serializable;
 
 public class Course implements Serializable {
     private final String courseCode;
-    private final String title;
-    private final int creditHours;
+    private String title;
+    private  int creditHours;
     private CourseInstructor courseInstructor;
     private static int totalCourses = 0;
 
@@ -24,6 +24,10 @@ public class Course implements Serializable {
     public int getCreditHours() { return creditHours; }
     public CourseInstructor getCourseInstructor() { return courseInstructor; }
     public static int getTotalCourses() { return totalCourses; }
+
+    public void setTitle(String title) { this.title = title; }
+    public void setCreditHours(int creditHours) { this.creditHours = creditHours; }
+    public void setCourseInstructor(CourseInstructor courseInstructor) { this.courseInstructor = courseInstructor; }
 
     public static void resetTotalCourses(int value) {
         totalCourses = value;

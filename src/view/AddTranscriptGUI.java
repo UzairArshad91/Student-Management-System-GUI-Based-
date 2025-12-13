@@ -11,7 +11,7 @@ public class AddTranscriptGUI extends JFrame {
 
     public AddTranscriptGUI(RecordList<Student> students, RecordList<Course> courses) {
 
-        setTitle("Add Transcript Entry");
+        setTitle("Add/Update Transcript Entry");
         setSize(400, 250);
         setLocationRelativeTo(null);
         setLayout(new GridLayout(4, 2, 10, 10));
@@ -25,7 +25,7 @@ public class AddTranscriptGUI extends JFrame {
         JLabel marksLbl = new JLabel("Marks:");
         JTextField marksField = new JTextField();
 
-        JButton addBtn = new JButton("Add Transcript");
+        JButton addBtn = new JButton("Add / Update Transcript");
 
         add(studentIdLbl);
         add(studentIdField);
@@ -93,8 +93,16 @@ public class AddTranscriptGUI extends JFrame {
                 }
 
                 if (!updated) {
+                    if (!selectedStudent.canAddCourse(selectedCourse)) {
+                        JOptionPane.showMessageDialog(this,
+                                "Adding this course exceeds the max allowed credit hours (" + Student.maxCreditHour + ")",
+                                "Error", JOptionPane.ERROR_MESSAGE);
+                        return;
+                    }
+
                     selectedStudent.enrollInCourse(selectedCourse, marks);
                 }
+
 
                 // Save to file
                 new src.model.DataStore<Student>().saveToFile("students.dat", students.getAll());
@@ -107,6 +115,8 @@ public class AddTranscriptGUI extends JFrame {
                 JOptionPane.showMessageDialog(this, "Invalid marks input!");
             }
         });
+
+
 
 
         setVisible(true);

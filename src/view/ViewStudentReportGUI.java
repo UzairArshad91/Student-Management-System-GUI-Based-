@@ -44,6 +44,8 @@ public class ViewStudentReportGUI extends JFrame {
                 JTextArea text = new JTextArea(student.displayResults());
                 text.setEditable(false);
 
+                text.setFont(new Font("Ariel", Font.PLAIN, 14));
+
                 // Show in a scrollable window
                 JFrame reportFrame = new JFrame("Student Report: " + student.getName());
                 reportFrame.setSize(600, 500);

@@ -10,6 +10,7 @@ public abstract class Student implements ResultCalculator, Serializable {
     protected String studentID, name, program;
     protected Transcript transcript = new Transcript();
     private static int totalStudents = 0;
+    public static final int maxCreditHour = 10;
 
     public Student(String studentID, String name, String program) {
         this.studentID = studentID;
@@ -24,6 +25,9 @@ public abstract class Student implements ResultCalculator, Serializable {
     public Transcript getTranscript() { return transcript; }
     public static int getTotalStudents() { return totalStudents; }
 
+    public void setName(String name) { this.name = name; }
+    public void setProgram(String program) { this.program = program; }
+
     public static void resetTotalStudents(int value) {
         totalStudents = value;
     }
@@ -37,6 +41,11 @@ public abstract class Student implements ResultCalculator, Serializable {
             return false;
         }
         return calculatePercentage() >= ResultCalculator.passMarks;
+    }
+
+    public boolean canAddCourse(Course course) {
+        int currentCredits = transcript.getTotalCreditHours(); // use Transcript method
+        return (currentCredits + course.getCreditHours() <= maxCreditHour);
     }
 
 
