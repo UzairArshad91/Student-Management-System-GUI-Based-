@@ -57,7 +57,13 @@ public class StatisticsGUI extends JFrame {
         JLabel artsLbl = new JLabel("Arts Students: " + artsCount);
         JLabel engLbl = new JLabel("Engineering Students: " + engCount);
 
+
+
         JLabel failedLabel = new JLabel("Failed Students: " + failedCount);
+
+        passedLabel.setForeground(new Color(0, 100, 0));
+        failedLabel.setForeground(new Color(100,0,0));
+
         totalStudentsLbl.setHorizontalAlignment(SwingConstants.CENTER);
         totalCoursesLbl.setHorizontalAlignment(SwingConstants.CENTER);
         failedLabel.setHorizontalAlignment(SwingConstants.CENTER);
