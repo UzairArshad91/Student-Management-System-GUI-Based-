@@ -33,8 +33,15 @@ public class Course implements Serializable {
         totalCourses = value;
     }
 
-    @Override
     public String toString() {
-        return String.format("%s - %s (%d CH) | %s", courseCode, title, creditHours, courseInstructor);
+        return String.format(
+                "%-10s %-30.30s %5d CH  |  %s",
+                courseCode,
+                title,
+                creditHours,
+                courseInstructor
+        );
+
     }
+
 }

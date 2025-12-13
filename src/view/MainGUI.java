@@ -170,6 +170,13 @@ public class MainGUI extends JFrame {
 
         text.setFont(new Font("Courier New", Font.BOLD, 14));
 
+        text.append(String.format(
+                "%-10s %-34s %5s | %s%n",
+                "Code", "Title", "CH", "Instructor (Qualification)"
+        ));
+        text.append("-----------------------------------------------------------------------------------\n");
+
+
         for (Course c : courses.getAll()) {
             text.append(c.toString() + "\n");
         }
