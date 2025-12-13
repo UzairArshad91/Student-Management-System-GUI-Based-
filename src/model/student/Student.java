@@ -32,6 +32,14 @@ public abstract class Student implements ResultCalculator, Serializable {
     public abstract void enrollInCourse(Course course, double marks);  // renamed for clarity
     public abstract String displayResults();
 
+    public boolean hasPassed() {
+        if (transcript == null || transcript.getResults().isEmpty()) {
+            return false;
+        }
+        return calculatePercentage() >= ResultCalculator.passMarks;
+    }
+
+
     @Override public String toString() {
         return String.format("%s | %s | %s", studentID, name, program);
     }

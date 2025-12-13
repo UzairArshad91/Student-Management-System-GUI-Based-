@@ -3,8 +3,7 @@ package src.model.course;
 
 import java.io.Serializable;
 
-public class
-Course implements Serializable {
+public class Course implements Serializable {
     private final String courseCode;
     private final String title;
     private final int creditHours;

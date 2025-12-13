@@ -2,7 +2,7 @@
 package src.model.result;
 
 public interface ResultCalculator {
-    static final double PASS_MARKS = 50.0;
+    double passMarks = 50.0;
 
     double calculateTotal();      // sum of marksObtained
     double calculatePercentage(); // average percentage

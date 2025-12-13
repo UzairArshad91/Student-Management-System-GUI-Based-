@@ -112,6 +112,8 @@ public class MainGUI extends JFrame {
         coursePanel.add(showCoursesBtn);
         coursePanel.add(viewCourseReportBtn);
 
+
+
         JPanel transcriptPanel = new JPanel(new GridLayout(3, 1, 5, 5));
         transcriptPanel.setBorder(BorderFactory.createTitledBorder("Transcript & Statistics"));
         transcriptPanel.add(addTranscriptBtn);

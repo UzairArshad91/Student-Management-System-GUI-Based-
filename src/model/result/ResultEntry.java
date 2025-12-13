@@ -45,6 +45,6 @@ public class ResultEntry implements Serializable {
     }
 
     public boolean isPassed() {
-        return marksObtained >= ResultCalculator.PASS_MARKS;
+        return marksObtained >= ResultCalculator.passMarks;
     }
 }

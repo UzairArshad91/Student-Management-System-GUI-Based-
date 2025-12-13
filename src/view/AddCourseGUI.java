@@ -63,6 +63,9 @@ public class AddCourseGUI extends JFrame {
                     return;
                 }
 
+                src.model.DataStore<Course> courseStore = new src.model.DataStore<>();
+                courseStore.saveToFile("courses.dat", courses.getAll());
+
 
                 JOptionPane.showMessageDialog(this, "Course Added Successfully!");
                 dispose();
