@@ -27,6 +27,8 @@ public class Transcript implements Serializable {
         return student.calculateGPA();
     }
 
+    //student must have calculateGPA method so calculation will be done there but thru here
+
     public double getTotalMarks() {
             double total = 0.0;
             for (ResultEntry r : results) {
@@ -34,6 +36,8 @@ public class Transcript implements Serializable {
             }
             return total;
     }
+
+    //will access every entry and calculate marks in total
 
     public double getPercentage() {
         if (results.isEmpty()) return 0.0;
@@ -63,6 +67,8 @@ public class Transcript implements Serializable {
         if (p >= 50) return "D";
         return "F";
     }
+
+    //this will match course code if yes will remve entry. removeIf built in
     public boolean removeResultEntry(String courseCode) {
         return results.removeIf(r -> r.getCourse().getCourseCode().equalsIgnoreCase(courseCode));
     }

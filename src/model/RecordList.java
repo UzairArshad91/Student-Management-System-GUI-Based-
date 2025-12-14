@@ -17,19 +17,20 @@ public class RecordList<T> {
     public boolean add(T item) {
         if (item instanceof src.model.student.Student s) {
             if (findById(s.getStudentID()) != null) {
-                return false; // duplicate, do not add
+                return false; // duplicate, will not add
             }
         }
 
         if (item instanceof src.model.course.Course c) {
             if (findById(c.getCourseCode()) != null) {
-                return false; // duplicate, do not add
+                return false; // duplicate, will not add
             }
         }
 
         items.add(item);
         return true; // successfully added
     }
+    //this iwll check if student id already exist if yes it will return false. else it will add new student and return yes
 
     public boolean remove(String id) {
         return items.removeIf(item -> {
@@ -41,7 +42,8 @@ public class RecordList<T> {
             }
             return false;
         });
-    }
+    }//remove method for both student and courses
+
 
     public List<T> getAll() {
         return new ArrayList<>(items); // defensive copy
@@ -57,7 +59,7 @@ public class RecordList<T> {
             }
         }
         return null;
-    }
+    }//find method for btoh student and courses
 
     public int size() {
         return items.size();

@@ -41,7 +41,7 @@ public class ViewStudentReportGUI extends JFrame {
             if (student == null) {
                 JOptionPane.showMessageDialog(this, "Student not found!", "Error", JOptionPane.ERROR_MESSAGE);
             } else {
-                JTextArea text = new JTextArea(student.displayResults());
+                JTextArea text = new JTextArea(student.displayResults());//will simply call studnet class method to disply results
                 text.setEditable(false);
 
                 text.setFont(new Font("Ariel", Font.PLAIN, 14));

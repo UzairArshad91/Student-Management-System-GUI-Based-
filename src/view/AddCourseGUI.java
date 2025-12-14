@@ -46,6 +46,17 @@ public class AddCourseGUI extends JFrame {
                 String code = codeField.getText().trim();
                 String title = titleField.getText().trim();
                 int credits = Integer.parseInt(creditField.getText().trim());
+                //this dumb fuck is allowing negative credit hours !!! REMINDER TO MYSELF: NEED TO FIX
+                if (credits <= 0 || credits > 6) { //max 6 credit hours allowed per course
+                    JOptionPane.showMessageDialog(
+                            this,
+                            "Credit hours must be between 1 and 6",
+                            "Error",
+                            JOptionPane.ERROR_MESSAGE
+                    );
+                    return;
+                }
+
                 String instName = instNameField.getText().trim();
                 String instQual = instQualField.getText().trim();
 
@@ -61,7 +72,8 @@ public class AddCourseGUI extends JFrame {
                 if (!added) {
                     JOptionPane.showMessageDialog(this, "Course code already exists!", "Error", JOptionPane.ERROR_MESSAGE);
                     return;
-                }
+                }//same as studentGUI. this will go to add method in RecordList. there it will check if same id already exists
+                //if yes it will return flase. else it will add new and return true
 
                 src.model.DataStore<Course> courseStore = new src.model.DataStore<>();
                 courseStore.saveToFile("courses.dat", courses.getAll());

@@ -23,7 +23,7 @@ public class UpdateStudentGUI extends JFrame {
                 "Arts Student",
                 "Engineering Student"
         };
-        JComboBox<String> programBox = new JComboBox<>(programs);
+        JComboBox<String> programBox = new JComboBox<>(programs);//dropdown menu
 
         JButton checkBtn = new JButton("Check Student");
         JButton updateBtn = new JButton("Update");

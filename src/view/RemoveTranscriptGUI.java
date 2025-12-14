@@ -32,8 +32,8 @@ public class RemoveTranscriptGUI extends JFrame {
         add(removeBtn);
 
         removeBtn.addActionListener(e -> {
-            String studentId = studentIdField.getText().trim();
-            String courseCode = courseCodeField.getText().trim();
+            String studentId = studentIdField.getText().trim(); //asking for student id
+            String courseCode = courseCodeField.getText().trim(); //asking for course id
 
             if (studentId.isEmpty() || courseCode.isEmpty()) {
                 JOptionPane.showMessageDialog(this, "All fields must be filled!");
@@ -44,9 +44,10 @@ public class RemoveTranscriptGUI extends JFrame {
             if (student == null) {
                 JOptionPane.showMessageDialog(this, "Student ID not found!", "Error", JOptionPane.ERROR_MESSAGE);
                 return;
-            }
+            }//checking if student exist
 
             boolean removed = student.getTranscript().removeResultEntry(courseCode);
+            //this method will only run if student  is enrolled in that course. else it will give false return
 
             if (removed) {
                 new src.model.DataStore<Student>().saveToFile("students.dat", students.getAll());

@@ -23,7 +23,7 @@ public class StatisticsGUI extends JFrame {
             if (s.hasPassed()) {
                 passedCount++;
             }
-        }
+        }//passed student
 
         int failedCount = 0;
 
@@ -31,7 +31,7 @@ public class StatisticsGUI extends JFrame {
             if (!s.hasPassed()) {
                 failedCount++;
             }
-        }
+        }//failed stu
 
         int scienceCount = 0;
         int artsCount = 0;
@@ -45,7 +45,7 @@ public class StatisticsGUI extends JFrame {
                 case "Arts Program" -> artsCount++;
                 case "Engineering Program" -> engCount++;
             }
-        }
+        }//each prog stu
 
 
 
@@ -108,23 +108,23 @@ public class StatisticsGUI extends JFrame {
         statsPanel.add(Box.createVerticalStrut(50));
 
 
-        for (Course c : courses.getAll()) {
+        for (Course c : courses.getAll()) {//will select each course at a time
             double totalMarks = 0;
             int count = 0;
-            for (Student s : students.getAll()) {
+            for (Student s : students.getAll()) {//each student for said course
                 for (var r : s.getTranscript().getResults()) {
                     if (r.getCourse().getCourseCode().equalsIgnoreCase(c.getCourseCode())) {
                         totalMarks += r.getMarksObtained();
                         count++;
                     }
                 }
-            }
+            }//count all student marks for one course onlt
             double avgMarks = (count == 0) ? 0 : totalMarks / count;
             JLabel courseAvgLabel = new JLabel(c.getCourseCode() + " Avg Marks: " + String.format("%.2f", avgMarks));
             courseAvgLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
             statsPanel.add(courseAvgLabel);
-            statsPanel.add(Box.createVerticalStrut(50));
-        }
+            statsPanel.add(Box.createVerticalStrut(50));//telling avg for 1 course
+        }//each course avg
 
         JScrollPane scrollPane = new JScrollPane(statsPanel);
         scrollPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);

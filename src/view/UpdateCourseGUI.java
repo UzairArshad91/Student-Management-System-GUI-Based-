@@ -88,7 +88,19 @@ public class UpdateCourseGUI extends JFrame {
                 if (c == null) return;
 
                 String newTitle = titleField.getText().trim();
-                int newCredits = Integer.parseInt(creditField.getText().trim());
+                int newCredits = Integer.parseInt(creditField.getText().trim());//text fiels
+                //this dumb fuck is allowing negative credit hours !!! REMINDER TO MYSELF: NEED TO FIX
+
+                if (newCredits <= 0 || newCredits > 6) { //max 6 allowed
+                    JOptionPane.showMessageDialog(
+                            this,
+                            "Credit hours must be between 1 and 6",
+                            "Error",
+                            JOptionPane.ERROR_MESSAGE
+                    );
+                    return;
+                }
+
                 String instName = instNameField.getText().trim();
                 String instQual = instQualField.getText().trim();
 

@@ -44,6 +44,7 @@ public class ResultEntry implements Serializable {
         return "F";
     }
 
+    //i have 0 fkin clue why i created this but DO NOT DELETE THIS PLS
     public boolean isPassed() {
         return marksObtained >= ResultCalculator.passMarks;
     }

@@ -31,7 +31,7 @@ public abstract class Student implements ResultCalculator, Serializable {
     public static void resetTotalStudents(int value) {
         totalStudents = value;
     }
-
+//same as couses. without this mthod total student will show as 0
 
     public double calculateGPA() {
         if (transcript.getResults().isEmpty()) return 0.0;

@@ -60,7 +60,7 @@ public class AddTranscriptGUI extends JFrame {
                     if (s.getStudentID().equalsIgnoreCase(studentId)) {
                         selectedStudent = s;
                         break;
-                    }
+                    }//finding student
                 }
 
                 if (selectedStudent == null) {
@@ -74,7 +74,7 @@ public class AddTranscriptGUI extends JFrame {
                     if (c.getCourseCode().equalsIgnoreCase(courseCode)) {
                         selectedCourse = c;
                         break;
-                    }
+                    }//finding course
                 }
 
                 if (selectedCourse == null) {
@@ -82,14 +82,15 @@ public class AddTranscriptGUI extends JFrame {
                     return;
                 }
 
-                // ---- Update or Add Transcript Entry ----
-                boolean updated = false;
+
+                boolean updated = false; //var automatically determine data type according to retunr value
                 for (var entry : selectedStudent.getTranscript().getResults()) {
                     if (entry.getCourse().getCourseCode().equalsIgnoreCase(courseCode)) {
                         entry.setMarksObtained(marks);
                         updated = true;
                         break;
-                    }
+                    }//this method check whether said student already has marks in said course or not
+                    //if yes then it will  update marks rather than addiing a new trasncript to student
                 }
 
                 if (!updated) {
@@ -98,7 +99,7 @@ public class AddTranscriptGUI extends JFrame {
                                 "Adding this course exceeds the max allowed credit hours (" + Student.maxCreditHour + ")",
                                 "Error", JOptionPane.ERROR_MESSAGE);
                         return;
-                    }
+                    }//will chekc for amx credit hour limit reached
 
                     selectedStudent.enrollInCourse(selectedCourse, marks);
                 }

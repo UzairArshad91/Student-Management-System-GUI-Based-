@@ -29,6 +29,7 @@ public class Course implements Serializable {
     public void setCreditHours(int creditHours) { this.creditHours = creditHours; }
     public void setCourseInstructor(CourseInstructor courseInstructor) { this.courseInstructor = courseInstructor; }
 
+    //reset is imp else it will show 0 total courses every time
     public static void resetTotalCourses(int value) {
         totalCourses = value;
     }
@@ -41,7 +42,6 @@ public class Course implements Serializable {
                 creditHours,
                 courseInstructor
         );
-
     }
 
 }

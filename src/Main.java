@@ -6,6 +6,7 @@ import src.model.DataStore;
 import java.io.*;
 
 //updated 11/12/25 10:00
+//last updated: idk atp
 
 public class Main {
     public static RecordList<Student> students = new RecordList<>();
@@ -45,13 +46,13 @@ public class Main {
 
 
 
-        // TEST DISPLAY
-        // Start GUI
+       //this will start gui
         javax.swing.SwingUtilities.invokeLater(() -> {
             new src.view.MainGUI(students, courses).setVisible(true);
         });
     }
 
+    //below method is to flood dat files with sample data
 //    public static void loadSampleData() {
 //        // Instructors
 //        CourseInstructor drAhmed = new CourseInstructor("Dr. Ahmed Khan", "PhD Physics");

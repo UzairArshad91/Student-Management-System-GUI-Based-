@@ -34,7 +34,7 @@ public class AddStudentGUI extends JFrame {
         group.add(engBtn);
         group.add(artsBtn);
 
-        sciBtn.setSelected(true); // default
+        sciBtn.setSelected(true); // default selected science button
 
         JPanel radioPanel = new JPanel(new GridLayout(3, 1));
         radioPanel.add(sciBtn);
@@ -82,6 +82,8 @@ public class AddStudentGUI extends JFrame {
             }
 
             boolean added = students.add(newStudent);
+            //this will go to add method in recordList. it will check if student id already exists.
+            //if yes it will return false. else it will add new student and return yes
             if (!added) {
                 JOptionPane.showMessageDialog(this, "Student ID already exists!", "Error", JOptionPane.ERROR_MESSAGE);
                 return;

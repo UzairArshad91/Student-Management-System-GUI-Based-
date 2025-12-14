@@ -58,10 +58,10 @@ public class ViewCourseReportGUI extends JFrame {
                     if (entry.getCourse().getCourseCode().equalsIgnoreCase(courseCode)) {
                         double marks = entry.getMarksObtained();
                         reportLines.add(s.getName() + " (" + s.getStudentID() + "): " + marks + " → " + entry.getLetterGrade());
-                        if (marks > highest) highest = marks;
-                        if (marks < lowest) lowest = marks;
-                        total += marks;
-                        count++;
+                        if (marks > highest) highest = marks; //mark student marks as highest among all in course
+                        if (marks < lowest) lowest = marks; //mark student marks as lowest among all in course
+                        total += marks;//total marks of all students summed
+                        count++;//total students.   they both will calculat avg
                     }
                 }
             }
